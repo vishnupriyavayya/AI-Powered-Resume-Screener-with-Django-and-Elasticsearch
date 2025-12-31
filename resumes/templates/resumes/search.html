@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Candidates</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(
+                circle at top,
+                #1e293b,
+                #020617
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 520px;
+            padding: 36px 40px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            color: #f8fafc;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        form {
+            margin-bottom: 28px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.96);
+            color: #020617;
+            margin-bottom: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+        }
+
+        .results {
+            margin-top: 24px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .result-card strong {
+            font-size: 15px;
+            color: #e5e7eb;
+        }
+
+        .skills {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #c7d2fe;
+        }
+
+        .empty {
+            text-align: center;
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 18px;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .footer-link a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Search Candidates</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <input
+            type="text"
+            name="query"
+            placeholder="Search by skill (e.g. Python, ML, Django)"
+            value="{{ query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="results">
+        {% if results %}
+            {% for r in results %}
+                <div class="result-card">
+                    <strong>{{ r.name }}</strong>
+                    <div class="skills">
+                        Skills: {{ r.skills|join:", " }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            {% if query %}
+                <div class="empty">No matching candidates found</div>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="footer-link">
+        <a href="{% url 'upload' %}">← Upload Resume</a>
+    </div>
+</div>
+
+</body>
+</html>

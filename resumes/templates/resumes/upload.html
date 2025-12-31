@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Upload</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(
+                circle at top,
+                #1e293b,
+                #020617
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 440px;
+            padding: 36px 40px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            color: #f8fafc;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #cbd5f5;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.96);
+            color: #020617;
+        }
+
+        /* File input fixes */
+        input[type="file"] {
+            color: #1e293b;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 8px 14px;
+            margin-right: 12px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #6366f1, #2563eb);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            opacity: 0.9;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .footer-link a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Resume Upload</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="id_name">Candidate Name</label>
+        {{ form.name }}
+
+        <label for="id_resume_file">Resume (PDF / DOCX)</label>
+        {{ form.resume_file }}
+
+        <button type="submit">Upload Resume</button>
+    </form>
+
+    <div class="footer-link">
+        <a href="{% url 'search' %}">Search Candidates →</a>
+    </div>
+</div>
+
+</body>
+</html>
